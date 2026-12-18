@@ -465,7 +465,7 @@ new class extends Component
                                         which can override CSS variables defined below. Remove it if you need more
                                         control over the styling.
                                         <flux:link
-                                            href="https://trmnl.com/framework/docs/3.4/screen#css-variables"
+                                            href="{{ config('services.trmnl.base_url') }}/framework/docs/3.4/screen#css-variables"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >Docs (CSS)</flux:link>

@@ -70,7 +70,7 @@ use `data-overflow-max-cols="1"` for a single-column list that auto-fits to heig
 
 **never wrap your markup in an element that has the `view` class — not a bare `<div class="view">`, not `<div class="view view--full">`, nor any `view` / `view--*` variant.** the platform adds this wrapper automatically for each size (it is hand-written only in built-in plugin views, never in recipe or private-plugin markup). your markup must start directly with a `layout` class (e.g. `<div class="layout layout--col gap">`). adding a `view` wrapper will double-nest the container and break the layout. this applies to ALL sizes.
 
-always include `layout` class and `title_bar`. use `trmnl.com` (NOT `usetrmnl.com`) for all URLs.
+always include `layout` class and `title_bar`. use `{{ trmnl.system.base_url }}` in Liquid and `{{ $trmnl['system']['base_url'] }}` in Blade for TRMNL URLs.
 
 ---
 
@@ -82,7 +82,7 @@ always include `layout` class and `title_bar`. use `trmnl.com` (NOT `usetrmnl.co
 - **title_bar icons:** `<img class="image" src="...">` or `<img class="image image-stroke" src="...">` (small 24×24 icons don't need dithering)
 - when in doubt, add `image-dither` — it's always better to dither than not.
 
-the only images that DON'T need `image-dither` are small icons in the title_bar (typically 24×24 SVGs from trmnl.com or inline SVGs).
+the only images that DON'T need `image-dither` are small icons in the title_bar (typically 24×24 SVGs from {{ trmnl.system.base_url }} or inline SVGs).
 
 ---
 
@@ -95,9 +95,9 @@ to customize the title_bar icon, use **inline SVG or base64-encoded PNG** — ne
 ## charts for ePaper
 
 - **CRITICAL — disable ALL animations.** set `chart: { animation: false }`, `plotOptions: { series: { animation: false } }`, AND `series: [{ animation: false }]`. ePaper screenshots capture a single frame — any animation means the chart renders incomplete or blank. (`TRMNLCharts.options()` does this for you, see **v3.2.x: charts** below.)
-- **scripts:** use `trmnl.com` URLs (not CDNs). only include what you need.
+- **scripts:** use `{{ trmnl.system.base_url }}` URLs (not CDNs). only include what you need.
 - **chartkick async:** always wrap in `if ("Chartkick" in window) { createChart(); } else { window.addEventListener("chartkick:load", createChart, true); }`
-- **grayscale patterns:** use `https://trmnl.com/images/grayscale/gray-{N}.png` for multi-series differentiation
+- **grayscale patterns:** use `{{ trmnl.system.base_url }}/images/grayscale/gray-{N}.png` for multi-series differentiation
 - **custom legends:** always set `legend: { enabled: false }`. build legends by making each list item double as a legend entry — place a `.pattern-block` span before the item text. pattern block CSS: `display:inline-block; width:54px; height:36px; border:1px solid #000; margin-right:12px; vertical-align:middle; flex-shrink:0; background-repeat:repeat; background-position:0 0`. define classes `.p0` (`background-color:#000`), `.p1`–`.p6` (`background-image:url('…/gray-2.png')` through `gray-7.png`), `.p7` (`background-color:#fff`). assign via `forloop.index0`. pattern images must tile/repeat — never stretch.
 - **layout balance:** when charts share space with lists or metrics, use `grid` with `col--span-{N}` (e.g. `col--span-6` + `col--span-6` for 50/50) so each section gets dedicated space. don't let charts and content compete for the same vertical space.
 
@@ -106,7 +106,7 @@ to customize the title_bar icon, use **inline SVG or base64-encoded PNG** — ne
 ## maps for ePaper
 
 - **TRMNLMaps** (framework 3.3+) builds MapLibre GL JS maps painted from the framework, so a map adapts to 1-bit, 4-bit, color, dark mode and themes on its own. never style the map yourself.
-- **scripts:** `https://trmnl.com/js/maplibre-gl/5.24.0/maplibre-gl.js` and the `.css` next to it (not CDNs). give the map an empty, id'd `<div class="map">` sized by the layout.
+- **scripts:** `{{ trmnl.system.base_url }}/js/maplibre-gl/5.24.0/maplibre-gl.js` and the `.css` next to it (not CDNs). give the map an empty, id'd `<div class="map">` sized by the layout.
 - **build inside `TRMNLMaps.watch(el, fn)`** returning `new maplibregl.Map(TRMNLMaps.options({ el, preset, center, zoom }))`. presets: `streets`, `minimal`, `outline`, `blank`. wait for both `window.TRMNLMaps` and `window.maplibregl` before building.
 - **never animate or interact:** camera through `options()` or `TRMNLMaps.fit()`, never `flyTo`/`easeTo`. readiness is automatic (the runtime waits for the tiles); do not add timers.
 - **routes and markers:** `TRMNLMaps.route(map, coords, { el })`, `TRMNLMaps.dot(map, lngLat, { el, id })`, `TRMNLMaps.decodePolyline(str)` for Strava-style polylines, all inside `map.on("load")`.
@@ -305,7 +305,7 @@ only after the migration is verified, ask the user if they want color enhancemen
 
 - template structure (`layout`, `grid`, `flex`, `columns`) — unchanged in v3
 - `title_bar`, `data-fit-value`, `data-clamp`, `data-overflow-max-cols` — unchanged
-- chart code and `trmnl.com/images/grayscale/gray-{N}.png` references — unchanged
+- chart code and `{{ trmnl.system.base_url }}/images/grayscale/gray-{N}.png` references — unchanged
 - Liquid template logic, merge variables, data flow — unchanged
 
 the migration is a CSS class migration. don't restructure templates unless the user asks.
@@ -373,13 +373,13 @@ a theme can only change colors that come from the framework. a color in an inlin
 
 `TRMNLCharts` gives Highcharts the colors, fonts, grid lines and axes of the current screen. the chart then matches the device, the bit depth, dark mode and the theme. `TRMNLCharts` ships in the framework runtime, so it needs no script tag of its own.
 
-**this section overrides the older chart patterns above for colors and fonts.** keep the script tags, chart types and data patterns. do not copy hex colors, `colors: ["#000000", ...]` lists, font settings or the `trmnl.com/images/grayscale/gray-N.png` pattern fills. `TRMNLCharts` gives all of them.
+**this section overrides the older chart patterns above for colors and fonts.** keep the script tags, chart types and data patterns. do not copy hex colors, `colors: ["#000000", ...]` lists, font settings or the `{{ trmnl.system.base_url }}/images/grayscale/gray-N.png` pattern fills. `TRMNLCharts` gives all of them.
 
 ### Highcharts
 
 ```html
-<script src="https://trmnl.com/js/highcharts/12.3.0/highcharts.js"></script>
-<script src="https://trmnl.com/js/highcharts/12.3.0/pattern-fill.js"></script>
+<script src="{{ trmnl.system.base_url }}/js/highcharts/12.3.0/highcharts.js"></script>
+<script src="{{ trmnl.system.base_url }}/js/highcharts/12.3.0/pattern-fill.js"></script>
 
 <div class="layout layout--col">
   <div class="flex gap--small">
@@ -473,7 +473,7 @@ TRMNLCharts.watch("chart", function () {
 add `image--adaptive` to a single-color icon. the framework paints the icon in the icon color of the screen, so the icon follows dark mode and the theme. the framework uses only the shape of the icon and ignores its own colors. it works with an SVG or a PNG that has a transparent background.
 
 ```html
-<img class="image image--adaptive" src="https://trmnl.com/images/plugins/trmnl--render.svg" alt="TRMNL">
+<img class="image image--adaptive" src="{{ trmnl.system.base_url }}/images/plugins/trmnl--render.svg" alt="TRMNL">
 ```
 
 **for the agent:** use `image--adaptive` for every single-color icon and logo, including the `title_bar` icon. do not use it on a photo or a multi-color logo, because it paints the whole shape in one color.

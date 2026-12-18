@@ -7,6 +7,7 @@ description: LaraPaper environment configuration reference.
 
 | Variable | Description | Default |
 | --- | --- | --- |
+| `TRMNL_BASE_URL` | Base URL for TRMNL API requests, assets, and links. | `https://trmnl.com` |
 | `TRMNL_PROXY_BASE_URL` | Base URL of the native TRMNL service | `https://trmnl.app` |
 | `TRMNL_PROXY_REFRESH_MINUTES` | How often to fetch new images from the cloud service | `15` |
 | `MULTIUSER_REGISTRATION_ENABLED` | After the first account, allow more signups and disable user-authored Blade. Trusted environments only (family, friends) | `0` |
@@ -40,7 +41,7 @@ Framework CSS and JavaScript for recipe screens can be loaded from a mirror or l
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `TRMNL_BLADE_FRAMEWORK_BASE_URL` | Base URL for versioned framework assets (`plugins.css`, `plugins.js`) | `https://trmnl.com` |
+| `TRMNL_BLADE_FRAMEWORK_BASE_URL` | Base URL for versioned framework assets (`plugins.css`, `plugins.js`) | `TRMNL_BASE_URL` |
 | `TRMNL_BLADE_FRAMEWORK_CSS_URL` | Override the framework stylesheet URL | `null` |
 | `TRMNL_BLADE_FRAMEWORK_JS_URL` | Override the framework JavaScript URL | `null` |
 

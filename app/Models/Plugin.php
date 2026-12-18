@@ -997,6 +997,7 @@ class Plugin extends Model
         return [
             'system' => [
                 'timestamp_utc' => now()->utc()->timestamp,
+                'base_url' => config('services.trmnl.base_url'),
             ],
             'user' => [
                 'utc_offset' => $utcOffset,

@@ -146,7 +146,7 @@ new class extends Component
                         Leave empty to use the latest framework (currently v{{ config('trmnl-blade.framework_version') }}).
                         Newly created recipes use the latest framework by default until a new major version is released.
                         Pinned versions must be between 2.0.0 and 3.x.x.
-                        <a href="https://trmnl.com/framework/releases" target="_blank" rel="noopener noreferrer"
+                        <a href="{{ config('services.trmnl.base_url') }}/framework/releases" target="_blank" rel="noopener noreferrer"
                             >Framework releases</a
                         >.
                     </flux:description>

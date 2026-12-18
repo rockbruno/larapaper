@@ -292,7 +292,7 @@ new class extends Component
                         <div class="mb-4">
                             <flux:input
                                 label="Friendly Id"
-                                description="Copy from trmnl.com or generate a new one."
+                                description="Copy from {{ parse_url(config('services.trmnl.base_url'), PHP_URL_HOST) }} or generate a new one."
                                 wire:model="friendly_id"
                                 id="friendly_id"
                                 class="mb-1 block w-full"
